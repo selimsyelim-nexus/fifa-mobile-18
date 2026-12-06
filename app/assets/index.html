@@ -130,17 +130,18 @@ input[type=range]{width:100%;height:5vh}
 .inp input::placeholder{color:#4a5a5f}
 #name.kb .pn{top:6vh;transform:translate(-50%,0)}
 @font-face{font-family:TW;src:url(TitilliumWeb-SemiBold.ttf)}
-#splash{background:#02060a;overflow:hidden}
+#splash{background:#02060a;overflow:hidden;--W:100vw}
 #stage{position:absolute;left:50%;top:0;transform:translateX(-50%);--W:100vw;width:var(--W);height:calc(var(--W)*356/692)}
 #spimg{position:absolute;left:0;top:0;width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}
-#lbar{position:absolute;left:57.4%;width:26.3%;top:73.3%;height:1.15%;background:#5e6469}
+#lbar{position:absolute;left:57.4%;width:26.3%;top:73.0%;height:1.1%;background:#5e6469}
 #lfill{display:block;height:100%;width:0;background:#1fc6d3;box-shadow:0 0 .6vh #1fc6d388}
-#lcap{position:absolute;left:57.4%;width:26.3%;top:75.6%;text-align:center;font:600 calc(var(--W)*.0205)/1.2 TW,'Titillium Web',sans-serif-condensed,sans-serif;color:#f1f5f6;letter-spacing:.06em;white-space:nowrap}
+#lcap{position:absolute;left:52.4%;width:36.3%;top:75.9%;text-align:center;font:600 calc(var(--W)*.0198)/1.2 TW,'Titillium Web',sans-serif-condensed,sans-serif;color:#f4f8f9;letter-spacing:.06em;white-space:nowrap;text-shadow:0 0 .5vh #000}
 #ltap{box-sizing:border-box;position:absolute;left:61.4%;width:18.6%;top:68.6%;height:5.4%;display:none;align-items:center;justify-content:center;font:600 calc(var(--W)*.0215)/1 TW,'Titillium Web',sans-serif-condensed,sans-serif;letter-spacing:.07em;color:#35c8d4;border:1px solid #2aa9b4;background:rgba(10,40,48,.55);transform:skewX(-20deg);box-shadow:0 0 1.2vh #1fc6d355;animation:tp 1.4s ease-in-out infinite}
 #ltap span{display:block;transform:skewX(20deg)}
 @keyframes tp{0%,100%{opacity:.55}50%{opacity:1}}
-#llegal{position:absolute;right:2.2vw;bottom:.9vh;width:min(64vw,128vh);font:600 clamp(6.5px,1.75vh,11px)/1.3 TW,'Titillium Web',sans-serif-condensed,sans-serif;color:#e9eef0;text-shadow:0 0 .6vh #000,0 0 .3vh #000;text-align:left;opacity:.92}
-#llegal.dl{width:min(48vw,100vh)}
+#lscrim{position:absolute;left:0;right:0;bottom:0;height:22vh;background:linear-gradient(to bottom,rgba(2,6,10,0),rgba(2,6,10,.55) 55%,rgba(2,6,10,.8));pointer-events:none}
+#llegal{position:absolute;left:46%;bottom:2.6vh;width:50%;text-align:left;font:600 calc(var(--W)*.0104)/1.34 TW,'Titillium Web',sans-serif-condensed,sans-serif;color:#d3dcdf;letter-spacing:.01em;text-shadow:0 .15vh .6vh #000,0 0 .3vh #000}
+#llegal.dl{left:46%;width:50%;bottom:2.6vh}
 
 #load{background:#000}#spn{position:absolute;left:50%;top:50%;width:20vh;height:20vh;margin:-10vh 0 0 -10vh}
 #ar1{animation:r1 1.1s linear infinite}#ar2{animation:r1 1.7s linear infinite reverse}#ar3{animation:r1 2.3s linear infinite}
@@ -184,7 +185,7 @@ input[type=range]{width:100%;height:5vh}
 
 <div class="scr" id="splash"><div id="stage"><img id="spimg" src="loading.jpg" alt="">
 <div id="lbar"><i id="lfill"></i></div><div id="lcap">DOING KEEP UPS...</div><div id="ltap"><span>TAP TO PLAY</span></div></div>
-<div id="llegal"></div></div>
+<div id="lscrim"></div><div id="llegal"></div></div>
 <div class="scr" id="load"><svg id="spn" viewBox="-50 -50 100 100"><g id="ar3"><path d="M-33 0A33 33 0 0 1 24 -23" fill="none" stroke="#2c7d78" stroke-width="2.200" stroke-linecap="round" opacity=".7"/></g><g id="ar2"><path d="M-27 -8A28 28 0 0 1 8 -27M22 12A26 26 0 0 1 -10 26" fill="none" stroke="#c9d2d2" stroke-width="2" stroke-linecap="round" opacity=".85"/></g><g id="ar1"><path d="M-36 22A42 42 0 1 0 -8 -41M-36 22A42 42 0 0 0 -16 38" fill="none" stroke="#35b6ba" stroke-width="3.400" stroke-linecap="round"/><path d="M-41 8A42 42 0 0 0 20 36" fill="none" stroke="#35b6ba" stroke-width="3.400" stroke-linecap="round" opacity=".0"/></g>
 <g id="bl"><circle r="13.500" fill="#f4f6f6"/><path d="M0 -5.500L5.200 -1.700 3.200 4.500H-3.200L-5.200 -1.700Z" fill="#111"/><g stroke="#111" stroke-width="1.400" stroke-linecap="round"><path d="M0 -5.500V-12.500M5.200 -1.700L12 -4M3.200 4.500L7.500 10.500M-3.200 4.500L-7.500 10.500M-5.200 -1.700L-12 -4"/></g><circle r="13.500" fill="none" stroke="#9aa" stroke-width=".8"/></g></svg></div>
 
@@ -247,19 +248,23 @@ document.addEventListener('pointerdown',e=>{if(AC&&AC.state!=='running')AC.resum
 let spStage=0,spT=null;
 const LCAP=[[0,'DOING KEEP UPS...',.44],[2.1,'PLAYING KEEP AWAY...',.46],[2.45,'SIMULATING FIXTURES...',.5],[2.85,'SCOUTING PLAYERS...',.62],[3.55,'KICKING OFF...',.82],[4.25,'KICKING OFF...',1]];
 const LEGAL1="Official FIFA licensed product. \u00A9 FIFA and FIFA's Official Licensed Product Logo are copyrights and/or trademarks of FIFA. All rights reserved. Manufactured under license by Electronic Arts Inc. The use of real player names and likenesses is authorized by FIFPro Commercial Enterprises BV.";
-function fitStage(){const st=$('stage');if(!st)return;const w=Math.max(innerWidth,innerHeight*692/356),hs=w*356/692;
- let sh=Math.max(0,hs*.80+innerHeight*.065-innerHeight);sh=Math.min(sh,Math.max(0,hs-innerHeight));
- st.style.setProperty('--W',w+'px');st.style.top=(-sh)+'px'}
+function fitStage(){const st=$('stage'),sp=$('splash');if(!st||!sp||!sp.classList.contains('on'))return;
+ const w=Math.max(innerWidth,innerHeight*692/356),hs=w*356/692;
+ st.style.setProperty('--W',w+'px');sp.style.setProperty('--W',w+'px');st.style.top='0px';
+ const lg=$('llegal'),capB=hs*.812,gap=Math.round(innerHeight*.025),legalTop=innerHeight-Math.round(innerHeight*.026)-lg.offsetHeight;
+ const need=Math.max(0,capB+gap-legalTop),maxS=Math.max(0,hs-innerHeight);
+ st.style.top=(-Math.min(need,maxS))+'px'}
 addEventListener('resize',fitStage);fitStage();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitStage());
 function startSplash(){spStage=0;clearInterval(spT);fitStage();
  $('lbar').style.display='block';$('lcap').style.display='block';$('ltap').style.display='none';$('llegal').classList.remove('dl');$('llegal').textContent=LEGAL1;
- $('lfill').style.width='0';$('lcap').textContent=LCAP[0][1];show('splash');
+ $('lfill').style.width='0';$('lcap').textContent=LCAP[0][1];show('splash');fitStage();setTimeout(fitStage,250);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>fitStage());
  const t0=performance.now();
  spT=setInterval(()=>{const t=(performance.now()-t0)/1000;let k=0;for(let i=0;i<LCAP.length;i++)if(t>=LCAP[i][0])k=i;
   const cur=parseFloat($('lfill').style.width)||0;const nx=cur+(LCAP[k][2]*100-cur)*.18;
   $('lfill').style.width=(t<.3?t/.3*32:nx)+'%';$('lcap').textContent=LCAP[k][1];
   if(t>=4.7){clearInterval(spT);$('lfill').style.width='100%';
-   setTimeout(()=>{$('lbar').style.display='none';$('lcap').style.display='none';$('ltap').style.display='flex';$('llegal').classList.add('dl');$('llegal').textContent='This application may download large amounts of data. Consider using a Wi-Fi connection.';spStage=2},250)}},50)}
+   setTimeout(()=>{$('lbar').style.display='none';$('lcap').style.display='none';$('ltap').style.display='flex';$('llegal').classList.add('dl');$('llegal').textContent='This application may download large amounts of data. Consider using a Wi-Fi connection.';fitStage();spStage=2},250)}},50)}
 $('splash').onclick=()=>{if(spStage<2)return;spStage=3;if(S.age&&S.name){initHome();loadTo('home')}else show('age')};
 $('splash').style.cursor='pointer';
 function loadTo(n,ms){show('load');setTimeout(()=>show(n),ms||1900)}
