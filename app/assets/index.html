@@ -153,7 +153,7 @@ input[type=range]{width:100%;height:5vh}
 #tb{position:absolute;left:0;right:0;top:0;height:11.8vh;display:flex;align-items:center;padding:0 1.6vh 0 1.6vh;background:repeating-linear-gradient(#171d22 0 .35vh,#0f1418 .35vh .7vh);border-bottom:.3vh solid #2c8fa0;z-index:2}
 #tb .ico{height:6.800vh;width:auto;mix-blend-mode:lighten}#ttl{font-size:5.800vh;color:#2bd0d8;margin-left:2.600vh;letter-spacing:.2vh;flex:none}#tbs{flex:1}
 #pl{display:flex;align-items:center;margin-right:3.200vh;height:8.400vh;flex:none}#club{height:8vh;width:auto}
-#pi{margin-left:1.200vh;width:21vh}#pname{position:static;font-size:3.100vh;color:#eef5f7;font-weight:600;line-height:3.400vh;max-width:21vh;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#pi{margin-left:1.200vh;width:21vh}#pname{text-transform:uppercase;position:static;font-size:3.100vh;color:#eef5f7;font-weight:600;line-height:3.400vh;max-width:21vh;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #lv{font-size:2.200vh;color:#2bd0d8}#lv b{font-weight:600}#xp{height:.9vh;background:#050708;margin-top:.5vh;border:1px solid #1c2a30}#xp i{display:block;height:100%;width:28%;background:#2bd0d8}
 #xpt{font-size:2.100vh;color:#eef5f7;margin-left:1.400vh;align-self:flex-end;margin-bottom:.6vh}#xpt u{text-decoration:none;color:#8a9aa0}
 .st{display:flex;align-items:center;margin-right:2.200vh;position:relative;flex:none}.st img{height:4.600vh;width:auto;margin-right:1vh;mix-blend-mode:lighten}.st span{font-size:3.100vh;color:#f2f6f7}.st u{text-decoration:none;color:#8a9aa0}
@@ -181,20 +181,32 @@ input[type=range]{width:100%;height:5vh}
 .hex{position:absolute;left:6%;top:50%;width:11.500vh;height:12.700vh;margin-top:-6vh;background:linear-gradient(#e7c46a,#8a6a24);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);display:flex;align-items:center;justify-content:center}
 .hex::before{content:"";position:absolute;inset:.5vh;background:linear-gradient(#2a2e32,#1a1d20);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}.hex b{position:relative;font-size:7vh;font-weight:300;color:#f5f7f7}
 .t.wc{background-size:cover;background-position:center}
+.tb.crop{background-image:var(--img);background-size:cover;background-position:center}.tb.crop::before,.tb.crop::after{display:none}
 
 /* ---- MY TEAM screen (art from the supplied clip, labels rebuilt in English) ---- */
 .hex129{position:absolute;left:6%;top:50%;width:11.5vh;height:12.7vh;margin-top:-6vh;object-fit:contain;z-index:1;filter:drop-shadow(0 .3vh .5vh #000a)}
 #team{background:#05080a;overflow:hidden}
-#mtbox{position:absolute;right:0;top:50%;width:max(100vw,calc(100vh*2340/1080));height:max(calc(100vw*1080/2340),100vh);transform:translateY(-50%);--u:calc(max(100vw,calc(100vh*2340/1080))/2340);touch-action:none;-webkit-user-select:none;user-select:none}
-#mtimg,#mtvid{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none;object-fit:fill}
+#mtbox{position:absolute;inset:0;width:100vw;height:100vh;--u:calc(100vh/644);--ux:calc(100vw/1080);touch-action:none;-webkit-user-select:none;user-select:none}
+#mtimg{position:absolute;left:0;top:calc(var(--u)*126);width:100vw;height:calc(var(--u)*518);display:block;-webkit-user-drag:none;object-fit:fill}
+#mtpanel{position:absolute;right:0;top:calc(var(--u)*50);width:calc(var(--u)*228);height:calc(var(--u)*594);display:block;-webkit-user-drag:none}
+#mtbar{position:absolute;left:0;top:0;width:100%;height:calc(var(--u)*70);background-image:url(mt_bar_fill.png);background-repeat:repeat-x;background-size:calc(var(--ux)*8) 100%}
+#mtbar_l{position:absolute;left:0;top:0;height:100%;width:calc(var(--u)*340);display:block;-webkit-user-drag:none}
+#mtbar_r{position:absolute;right:0;top:0;height:100%;width:calc(var(--u)*680);display:block;-webkit-user-drag:none}
+#mttab{position:absolute;left:0;top:calc(var(--u)*70);width:100%;height:calc(var(--u)*52);background-image:url(mt_tab_fill.png);background-repeat:repeat-x;background-size:calc(var(--ux)*8) 100%}
+#mttab_u{position:absolute;left:calc(var(--u)*116);top:calc(var(--u)*45);width:calc(var(--u)*130);height:calc(var(--u)*3);background:#31e3d4;border-radius:calc(var(--u)*2);box-shadow:0 0 calc(var(--u)*6) rgba(49,227,212,.7);display:block}
+#mttab_l{position:absolute;left:0;top:0;height:100%;width:calc(var(--u)*340);display:block;-webkit-user-drag:none}
+#mttab_r{position:absolute;right:0;top:0;height:100%;width:calc(var(--u)*400);display:block;-webkit-user-drag:none}
+#mttab_m{position:absolute;left:50%;top:0;height:100%;width:calc(var(--u)*240);transform:translateX(-50%);display:block;-webkit-user-drag:none}
+#mtvid{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none;object-fit:cover}
 #mtvid{display:none;background:#000}
 #mtcards{position:absolute;inset:0}
 .mc{position:absolute;display:block;touch-action:none;-webkit-user-drag:none;cursor:grab}
+.mlab{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
 .mc.ghost{z-index:30;pointer-events:none;filter:drop-shadow(0 calc(var(--u)*10) calc(var(--u)*14) #000a);transform:scale(1.08);opacity:.95}
 .mh{position:absolute;cursor:pointer}
-#mtname{position:absolute;white-space:nowrap;line-height:1;font-family:TW,Arial,sans-serif;font-weight:600;color:#f1f4f5;font-size:calc(var(--u)*25);max-width:calc(var(--u)*330);overflow:hidden;text-overflow:ellipsis;pointer-events:none;transform:translateY(-50%);left:calc(var(--u)*1351);top:calc(var(--u)*65)}
-#team.vid #mtname{left:calc(var(--u)*1358);top:calc(var(--u)*37)}
-#team.vid #mtimg,#team.vid #mtcards,#team.vid #mthot{visibility:hidden}
+#mtname{position:absolute;white-space:nowrap;line-height:1;font-family:TW,Arial,sans-serif;font-weight:600;color:#f1f4f5;font-size:calc(var(--u)*15);max-width:calc(var(--u)*190);overflow:hidden;text-overflow:ellipsis;pointer-events:none;transform:translateY(-50%);text-transform:uppercase;left:calc(100vw - var(--u)*580);top:calc(var(--u)*39)}
+#team.vid #mtname{left:calc(100vw - var(--u)*580);top:calc(var(--u)*39)}
+#team.vid #mtimg,#team.vid #mtfill,#team.vid #mtpanel,#team.vid #mtbar,#team.vid #mttab,#team.vid #mtcards,#team.vid #mthot{visibility:hidden}
 #team.vid #mtvid{display:block}
 </style></head><body>
 
@@ -233,16 +245,19 @@ input[type=range]{width:100%;height:5vh}
 <img class="ico" id="z_cart" src="i_cart.png"><img class="ico hm" id="z_home" src="i_home.png"></div>
 <div id="sb"><div class="si" id="z_act"><img src="i_act.png"><span>ACTIVITIES</span><em class="bdg">6</em></div><div class="si" id="z_inb"><img src="i_inb.png"><span>INBOX</span></div><div class="si" id="z_mkt"><img src="i_mkt.png"><span>MARKET</span></div><div class="si" id="z_tro"><img src="i_tro.png"><span>TROPHIES</span></div><div class="si" id="z_set"><img src="i_set.png"><span>SETTINGS</span></div><div class="si" id="z_dly"><img src="i_dly.png"><span>DAILY LOGIN</span></div></div>
 <div id="gr">
-<div class="t" id="h_my" style="grid-area:1/1/3/3"><div class="th">MY TEAM<em class="bdg">6</em></div><div class="tb" style="--img:url(t_my.jpg)"><div class="tx">LINEUP 1</div><img class="hex129" src="hex129.png" alt=""></div></div>
+<div class="t" id="h_my" style="grid-area:1/1"><div class="th">MY TEAM<em class="bdg">6</em></div><div class="tb" style="--img:url(t_my.jpg)"><div class="tx">LINEUP 1</div><img class="hex129" src="hex129.png" alt=""></div></div>
+<div class="t" id="h_vs" style="grid-area:1/2"><div class="th">VS ATTACK</div><div class="tb crop" style="--img:url(t_vs.jpg)"></div></div>
 <div class="t wc" id="h_wc" style="grid-area:1/3/3/4;background-image:url(t_wc.jpg)"></div>
-<div class="t" id="h_lg" style="grid-area:3/1/4/3"><div class="th">LEAGUES<em class="bdg">!</em></div><div class="tb" style="--img:url(t_lg.jpg)"><div class="tx">Join or create a<br>League to participate!</div></div></div>
+<div class="t" id="h_camp" style="grid-area:2/1"><div class="th">CAMPAIGNS<em class="new">NEW!</em></div><div class="tb crop" style="--img:url(t_camp.jpg)"></div></div>
+<div class="t" id="h_ev" style="grid-area:2/2/4/3"><div class="th">EVENTS</div><div class="tb crop" style="--img:url(t_ev.jpg)"><div class="tx">DAILY WARM-UP</div></div></div>
+<div class="t" id="h_lg" style="grid-area:3/1"><div class="th">LEAGUES<em class="bdg">!</em></div><div class="tb" style="--img:url(t_lg.jpg)"><div class="tx">Join or create a<br>League to participate!</div></div></div>
 <div class="t" id="h_st" style="grid-area:3/3"><div class="th">STORE</div><div class="tb" style="--img:url(t_st.jpg);--pos:center top"><div class="tx bt c">Improve your Ultimate Team!</div></div></div>
 </div>
 <div id="tip">I'm here to help you build your <em>Ultimate Team</em> so that you can dominate the football world!</div>
 <img class="coach" id="coach" src="star.png"><div id="dim"></div></div>
 
 
-<div class="scr" id="team"><div id="mtbox"><img id="mtimg" src="team_base.jpg" alt="" draggable="false"><div id="mtcards"></div><div id="mthot"></div><video id="mtvid" src="team_in.mp4" playsinline preload="auto"></video><div id="mtname"></div></div></div>
+<div class="scr" id="team"><div id="mtbox"><img id="mtimg" src="mt_pitch.jpg" alt="" draggable="false"><img id="mtpanel" src="mt_panel.png" alt="" draggable="false"><div id="mtbar"><img id="mtbar_l" src="mt_bar_l.png" alt="" draggable="false"><img id="mtbar_r" src="mt_bar_r.png" alt="" draggable="false"></div><div id="mttab"><div id="mttab_u"></div><img id="mttab_l" src="mt_tab_l.png" alt="" draggable="false"><img id="mttab_r" src="mt_tab_r.png" alt="" draggable="false"><img id="mttab_m" src="mt_tab_m.png" alt="" draggable="false"></div><div id="mtcards"></div><div id="mthot"></div><video id="mtvid" src="team_in.mp4" playsinline preload="auto"></video><div id="mtname"></div></div></div>
 <div class="modal" id="set"><div class="panel"><h1>SETTINGS</h1>
 <div class="btn" id="sSound">SOUND: ON</div><div class="btn" id="sName">CHANGE NAME</div><div class="btn" id="sReset">RESET PROGRESS</div><div class="btn" id="sClose">CLOSE</div></div></div>
 <div class="modal" id="res"><div class="panel"><h1 id="rt">FULL TIME</h1><p id="rp"></p><div class="btn" id="rAgain">PLAY AGAIN</div><div class="btn" id="rHome">HOME</div></div></div>
@@ -326,27 +341,34 @@ T('z_set',()=>{$('sSound').textContent='SOUND: '+(S.sound?'ON':'OFF');$('set').c
 T('z_dly',()=>{const d=new Date().toDateString();if(S.daily===d){toast('Daily login reward already claimed. Come back tomorrow!')}else{S.daily=d;S.coins+=1000;save();toast('Daily login reward: +1,000 coins')}});
 
 /* MY TEAM: entry clip, static frame, draggable cards */
-const TMG={"slots": [[539, 208, 760, 443], [879, 208, 1099, 444], [1223, 208, 1438, 444], [1579, 208, 1773, 444], [915, 496, 1129, 743], [1220, 491, 1435, 713], [1525, 500, 1740, 743], [759, 758, 977, 991], [1072, 763, 1277, 988], [1378, 765, 1587, 989], [1689, 765, 1894, 988]]};
-const MTK=1080/644,MTO=529;
+const TMG={"slots": [[6,124,138,264],[209,124,340,265],[414,124,542,265],[626,124,742,265],[230,296,358,443],[412,293,540,425],[594,298,722,443],[137,452,267,591],[324,455,446,589],[506,456,631,590],[692,456,814,589]],"labs": [[26, 266, 118, 296], [228, 267, 320, 297], [432, 267, 524, 297], [638, 267, 730, 297], [248, 445, 340, 475], [430, 427, 522, 457], [612, 445, 704, 475], [156, 593, 248, 623], [339, 591, 431, 621], [522, 592, 614, 622], [707, 591, 799, 621]]};
+const MTK=1,MTO=0;
 (function(){const box=$('mtbox'),cl=$('mtcards'),hot=$('mthot');
- const P=(x,y,w,hh)=>'left:'+(x/2340*100)+'%;top:'+(y/1080*100)+'%;width:'+(w/2340*100)+'%;height:'+(hh/1080*100)+'%';
+ const P=(x,y,w,hh)=>'left:calc(var(--ux)*'+x+');top:calc(var(--u)*'+y+');width:calc(var(--u)*'+w+');height:calc(var(--u)*'+hh+')';
  const sl=TMG.slots;let own=[0,1,2,3,4,5,6,7,8,9,10];
  try{const o=JSON.parse(localStorage.getItem('fm18lin')||'null');if(o&&o.length===11&&[...o].sort((a,b)=>a-b).every((v,i)=>v===i))own=o}catch(e){}
+ const LB=TMG.labs||[];LB.forEach((b,i)=>{const d=document.createElement('img');d.className='mlab';d.draggable=false;d.src='mt_lab'+i+'.png';d.style.cssText=P(b[0],b[1],b[2]-b[0],b[3]-b[1]);cl.appendChild(d)});
  const els=sl.map((s,i)=>{const e=document.createElement('img');e.className='mc';e.draggable=false;e.src='team_c'+own[i]+'.png';e.style.cssText=P(s[0],s[1],s[2]-s[0],s[3]-s[1]);e.dataset.i=i;cl.appendChild(e);return e});
- const toBox=(ev)=>{const r=box.getBoundingClientRect();return[(ev.clientX-r.left)/r.width*2340,(ev.clientY-r.top)/r.height*1080]};
+ const toBox=(ev)=>{const r=box.getBoundingClientRect();const ux=r.width/1080,u=r.height/644;return[(ev.clientX-r.left)/ux,(ev.clientY-r.top)/u]};
  let drag=null;
  cl.addEventListener('pointerdown',ev=>{const e=ev.target;if(!e.classList||!e.classList.contains('mc'))return;const i=+e.dataset.i,s=sl[i];
   const g=document.createElement('img');g.className='mc ghost';g.src=e.src;g.draggable=false;g.style.cssText=P(s[0],s[1],s[2]-s[0],s[3]-s[1]);cl.appendChild(g);
   const p=toBox(ev);drag={i,g,dx:p[0]-(s[0]+s[2])/2,dy:p[1]-(s[1]+s[3])/2,w:s[2]-s[0],h:s[3]-s[1]};
   try{cl.setPointerCapture(ev.pointerId)}catch(_){}ev.preventDefault()});
  cl.addEventListener('pointermove',ev=>{if(!drag)return;const p=toBox(ev);const cx=p[0]-drag.dx,cy=p[1]-drag.dy;
-  drag.g.style.left=((cx-drag.w/2)/2340*100)+'%';drag.g.style.top=((cy-drag.h/2)/1080*100)+'%';ev.preventDefault()});
+  drag.g.style.left='calc(var(--ux)*'+cx+' - var(--u)*'+(drag.w/2)+')';drag.g.style.top='calc(var(--u)*'+(cy-drag.h/2)+')';ev.preventDefault()});
  const end=ev=>{if(!drag)return;const p=toBox(ev);let j=-1,best=1e9;
   sl.forEach((s,k)=>{const cx=(s[0]+s[2])/2,cy=(s[1]+s[3])/2;const inside=p[0]>=s[0]&&p[0]<=s[2]&&p[1]>=s[1]&&p[1]<=s[3];const d=Math.hypot(p[0]-cx,p[1]-cy);if(inside&&d<best){best=d;j=k}});
   const i=drag.i;drag.g.remove();drag=null;
   if(j>=0&&j!==i){const t=own[i];own[i]=own[j];own[j]=t;els[i].src='team_c'+own[i]+'.png';els[j].src='team_c'+own[j]+'.png';try{localStorage.setItem('fm18lin',JSON.stringify(own))}catch(e){}}};
  cl.addEventListener('pointerup',end);cl.addEventListener('pointercancel',end);
- const R=(x0,y0,x1,y1,f)=>{const d=document.createElement('div');d.className='mh';d.style.cssText=P(x0*MTK+MTO,y0*MTK,(x1-x0)*MTK,(y1-y0)*MTK);d.onclick=f;hot.appendChild(d)};
+ const RS=(x0,y0,x1,y1)=>'left:calc(var(--ux)*'+x0+');top:calc(var(--u)*'+y0+');width:calc(var(--u)*'+(x1-x0)+');height:calc(var(--u)*'+(y1-y0)+')';
+ const R=(x0,y0,x1,y1,f)=>{const d=document.createElement('div');d.className='mh';let st;
+  if(y1<=126&&x0>=900)st='right:0;top:calc(var(--u)*'+y0+');width:calc(var(--u)*'+(x1-x0)+');height:calc(var(--u)*'+(y1-y0)+')';
+  else if(y1<=126)st=RS(x0,y0,x1,y1);
+  else if(x0>=852)st='right:0;top:calc(var(--u)*'+y0+');width:calc(var(--u)*'+(x1-x0)+');height:calc(var(--u)*'+(y1-y0)+')';
+  else st=P(x0,y0,x1-x0,y1-y0);
+  d.style.cssText=st;d.onclick=f;hot.appendChild(d)};
  R(0,0,70,100,()=>closeTeam());R(1000,0,1080,100,()=>closeTeam());
  const soon=()=>toast('Coming soon');
  R(360,86,720,126,soon);R(720,86,872,126,soon);R(882,355,1064,398,soon);R(882,408,1064,452,soon);R(882,463,1064,516,soon);R(882,524,1064,568,soon);
@@ -361,6 +383,9 @@ function openTeam(){const t=$('team'),v=$('mtvid');mtShowName();clearTimeout(mtT
  if(!ok)mtStatic()}
 function closeTeam(){mtStatic();show('home')}
 T('h_my',openTeam);
+T('h_vs',()=>toast('VS Attack: coming soon'));
+T('h_camp',()=>toast('Campaigns: coming soon'));
+T('h_ev',()=>toast('Events: coming soon'));
 T('h_wc',()=>toast('2018 FIFA World Cup Russia: coming soon'));
 T('h_lg',()=>toast('Leagues: coming soon'));
 T('h_st',()=>toast('Store: coming soon'));
