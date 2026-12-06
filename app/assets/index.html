@@ -183,42 +183,19 @@ input[type=range]{width:100%;height:5vh}
 .t.wc{background-size:cover;background-position:center}
 
 /* ---- MY TEAM screen (art from the supplied clip, labels rebuilt in English) ---- */
+.hex129{position:absolute;left:6%;top:50%;width:11.5vh;height:12.7vh;margin-top:-6vh;object-fit:contain;z-index:1;filter:drop-shadow(0 .3vh .5vh #000a)}
 #team{background:#05080a;overflow:hidden}
-#mttop{position:absolute;left:0;right:0;top:0;height:13.6%;overflow:hidden}
-.ovr,.mtovr{position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(#f4d992,#8f6d26 58%,#43300a);clip-path:polygon(50% 0,100% 22%,100% 74%,50% 100%,0 74%,0 22%);filter:drop-shadow(0 .3vh .55vh #000b)}
-.ovr::before,.mtovr::before{content:"";position:absolute;inset:.45vh;background:radial-gradient(ellipse at 50% 90%,#f0cd76 0%,#a98a42 28%,#3a3421 66%,#191a11 100%);clip-path:polygon(50% 0,100% 22%,100% 74%,50% 100%,0 74%,0 22%)}
-.ovr b,.mtovr b{position:relative;font-family:TW,Arial;font-weight:600;color:#fff;text-shadow:0 0 .7vh #000,0 .18vh .3vh #000;letter-spacing:-.05vh}
-.ovr{position:absolute;left:3.6%;top:50%;width:11.8vh;height:13.1vh;margin-top:-6.55vh;z-index:1}
-.ovr b{font-size:6.2vh;text-shadow:0 .12vh .22vh #000,0 0 .35vh #000}
-.mtovr{width:24vh;height:26.5vh;margin:.8vh 0 .2vh}
-.mtovr b{font-size:9.6vh}
-#mtbar{position:absolute;inset:0;width:100%;height:100%;display:block}
-#mttl{position:absolute;left:6.2%;top:0;bottom:0;display:flex;align-items:center;font-family:TW,Arial;font-size:5vh;letter-spacing:.06vh;color:#e4f2f5;text-shadow:0 .2vh .4vh #000}
-#mtacc{position:absolute;left:46.2%;top:6%;width:18.6%;height:88%;display:flex;flex-direction:column;justify-content:center;font-family:TW,Arial;color:#e2f0f4;text-shadow:0 .15vh .3vh #000}
-#mtacc b{font-size:2.5vh;font-weight:600;line-height:1;letter-spacing:.03vh}
-#mtacc i{font-style:normal;font-size:1.85vh;color:#9dc4cd;display:flex;justify-content:space-between;align-items:flex-end;margin-top:.35vh}
-#mtacc u{text-decoration:none}
-#mtxp{height:.42vh;background:#08161b;margin-top:.3vh;border:1px solid #1d4c58}
-#mtxp s{display:block;height:100%;width:28%;background:linear-gradient(90deg,#1a7f8f,#2fd6e6);text-decoration:none}
-#mtback{position:absolute;left:0;top:0;width:9%;height:100%;cursor:pointer;z-index:3}
-#mttabs{position:absolute;left:0;right:21.3%;top:13.6%;height:9.8%;display:flex;align-items:flex-end;background:linear-gradient(#0b1418,#0f1d22);border-bottom:1px solid #22383f;z-index:2}
-#mttabs i{flex:1;text-align:center;font-style:normal;font-family:TW,Arial;font-size:2.35vh;color:#8fb3bd;padding:.7vh 0;letter-spacing:.06vh;border-right:1px solid #16262b;white-space:nowrap;overflow:hidden}
-#mttabs i.on{color:#eaf7fa;background:linear-gradient(#16333c,#102830);box-shadow:inset 0 -.35vh 0 #2fd6e6}
-#mttabs i s{text-decoration:none;font-size:1.9vh;color:#9fc0c9}
-#mtbody{position:absolute;left:0;right:0;top:23.4%;bottom:0}
-#mtfield{position:absolute;left:0;right:21.3%;top:0;bottom:0;overflow:hidden;background:#0b2219}
-#mtstad,#mtpitch{position:absolute;inset:0;background-repeat:no-repeat;background-position:center center;background-size:100% 100%;will-change:transform,opacity}
-#mtstad{background-image:url(mtstad.jpg);transform:scale(1.05)}
-#mtpitch{background-image:url(mtpitch.jpg);opacity:0;transform:scale(1.12)}
-#mtpanel{position:absolute;right:0;top:0;bottom:0;width:21.3%;background:linear-gradient(180deg,#101d21,#0a1316);border-left:1px solid #2a3d44;display:flex;flex-direction:column;align-items:center;padding:1vh .5vh 1vh;opacity:0;transform:translateX(3.5vh)}
-#team.go #mtstad{transform:scale(1);transition:transform 1s cubic-bezier(.2,.6,.3,1)}
-#team.go #mtpitch{opacity:1;transform:scale(1);transition:opacity .42s ease-out .12s,transform .85s cubic-bezier(.2,.6,.3,1) .12s}
-#team.go #mtpanel{opacity:1;transform:none;transition:opacity .34s ease-out .26s,transform .44s cubic-bezier(.2,.6,.3,1) .26s}
-.mth{width:100%;background:linear-gradient(#123540,#0d2229);border:1px solid #265d69;color:#d6eef3;font-family:TW,Arial;font-size:1.85vh;text-align:center;padding:.45vh 0;letter-spacing:.04vh}
-.mth em{display:block;background:#1fb6c9;color:#04202a;font-style:normal;font-size:1.45vh;margin-top:.35vh;letter-spacing:.12vh}
-.mtf{font-family:TW,Arial;font-size:2.1vh;color:#d6eef3;letter-spacing:.14vh;margin-bottom:.9vh}
-.mtb{width:100%;margin:.32vh 0;background:linear-gradient(#14343e,#0d2027);border:1px solid #2b606c;color:#c3e2ea;font-family:TW,Arial;font-size:1.5vh;text-align:center;padding:.5vh 0;letter-spacing:.04vh;cursor:pointer}
-.mtb:active{filter:brightness(1.45)}
+#mtbox{position:absolute;right:0;top:50%;width:max(100vw,calc(100vh*2340/1080));height:max(calc(100vw*1080/2340),100vh);transform:translateY(-50%);--u:calc(max(100vw,calc(100vh*2340/1080))/2340);touch-action:none;-webkit-user-select:none;user-select:none}
+#mtimg,#mtvid{position:absolute;inset:0;width:100%;height:100%;display:block;-webkit-user-drag:none;object-fit:fill}
+#mtvid{display:none;background:#000}
+#mtcards{position:absolute;inset:0}
+.mc{position:absolute;display:block;touch-action:none;-webkit-user-drag:none;cursor:grab}
+.mc.ghost{z-index:30;pointer-events:none;filter:drop-shadow(0 calc(var(--u)*10) calc(var(--u)*14) #000a);transform:scale(1.08);opacity:.95}
+.mh{position:absolute;cursor:pointer}
+#mtname{position:absolute;white-space:nowrap;line-height:1;font-family:TW,Arial,sans-serif;font-weight:600;color:#f1f4f5;font-size:calc(var(--u)*25);max-width:calc(var(--u)*330);overflow:hidden;text-overflow:ellipsis;pointer-events:none;transform:translateY(-50%);left:calc(var(--u)*1351);top:calc(var(--u)*65)}
+#team.vid #mtname{left:calc(var(--u)*1358);top:calc(var(--u)*37)}
+#team.vid #mtimg,#team.vid #mtcards,#team.vid #mthot{visibility:hidden}
+#team.vid #mtvid{display:block}
 </style></head><body>
 
 <div class="scr" id="splash"><div id="stage"><img id="spimg" src="loading.jpg" alt="">
@@ -256,7 +233,7 @@ input[type=range]{width:100%;height:5vh}
 <img class="ico" id="z_cart" src="i_cart.png"><img class="ico hm" id="z_home" src="i_home.png"></div>
 <div id="sb"><div class="si" id="z_act"><img src="i_act.png"><span>ACTIVITIES</span><em class="bdg">6</em></div><div class="si" id="z_inb"><img src="i_inb.png"><span>INBOX</span></div><div class="si" id="z_mkt"><img src="i_mkt.png"><span>MARKET</span></div><div class="si" id="z_tro"><img src="i_tro.png"><span>TROPHIES</span></div><div class="si" id="z_set"><img src="i_set.png"><span>SETTINGS</span></div><div class="si" id="z_dly"><img src="i_dly.png"><span>DAILY LOGIN</span></div></div>
 <div id="gr">
-<div class="t" id="h_my" style="grid-area:1/1/3/3"><div class="th">MY TEAM<em class="bdg">6</em></div><div class="tb" style="--img:url(t_my.jpg)"><div class="tx">LINEUP 1</div><div class="ovr"><b>107</b></div></div></div>
+<div class="t" id="h_my" style="grid-area:1/1/3/3"><div class="th">MY TEAM<em class="bdg">6</em></div><div class="tb" style="--img:url(t_my.jpg)"><div class="tx">LINEUP 1</div><img class="hex129" src="hex129.png" alt=""></div></div>
 <div class="t wc" id="h_wc" style="grid-area:1/3/3/4;background-image:url(t_wc.jpg)"></div>
 <div class="t" id="h_lg" style="grid-area:3/1/4/3"><div class="th">LEAGUES<em class="bdg">!</em></div><div class="tb" style="--img:url(t_lg.jpg)"><div class="tx">Join or create a<br>League to participate!</div></div></div>
 <div class="t" id="h_st" style="grid-area:3/3"><div class="th">STORE</div><div class="tb" style="--img:url(t_st.jpg);--pos:center top"><div class="tx bt c">Improve your Ultimate Team!</div></div></div>
@@ -265,20 +242,7 @@ input[type=range]{width:100%;height:5vh}
 <img class="coach" id="coach" src="star.png"><div id="dim"></div></div>
 
 
-<div class="scr" id="team">
-<div id="mttop"><img id="mtbar" src="mtbar.png" alt=""><div id="mttl">MY TEAM</div><div id="mtacc"><b>SELIM</b><i><u>LVL 5</u><span>29/104 XP</span></i><div id="mtxp"><s></s></div></div><div id="mtback"></div></div>
-<div id="mttabs"><i class="on">STARTERS</i><i>PLAYERS <s>(86)</s></i><i>SQUAD BOOSTS</i></div>
-<div id="mtbody">
-<div id="mtfield"><div id="mtstad"></div><div id="mtpitch"></div></div>
-<div id="mtpanel">
-<div class="mth">LINEUP 1<em>ACTIVE</em></div>
-<div class="mtovr"><b>107</b></div>
-<div class="mtf">3-5-2</div>
-<div class="mtb">FORMATIONS</div>
-<div class="mtb">BEST OVR</div>
-<div class="mtb">SET AS ACTIVE</div>
-<div class="mtb">LINEUPS</div>
-</div></div></div>
+<div class="scr" id="team"><div id="mtbox"><img id="mtimg" src="team_base.jpg" alt="" draggable="false"><div id="mtcards"></div><div id="mthot"></div><video id="mtvid" src="team_in.mp4" playsinline preload="auto"></video><div id="mtname"></div></div></div>
 <div class="modal" id="set"><div class="panel"><h1>SETTINGS</h1>
 <div class="btn" id="sSound">SOUND: ON</div><div class="btn" id="sName">CHANGE NAME</div><div class="btn" id="sReset">RESET PROGRESS</div><div class="btn" id="sClose">CLOSE</div></div></div>
 <div class="modal" id="res"><div class="panel"><h1 id="rt">FULL TIME</h1><p id="rp"></p><div class="btn" id="rAgain">PLAY AGAIN</div><div class="btn" id="rHome">HOME</div></div></div>
@@ -361,14 +325,42 @@ T('z_tro',()=>toast('Trophies: '+S.camp+' campaign stages cleared'));
 T('z_set',()=>{$('sSound').textContent='SOUND: '+(S.sound?'ON':'OFF');$('set').classList.add('on')});
 T('z_dly',()=>{const d=new Date().toDateString();if(S.daily===d){toast('Daily login reward already claimed. Come back tomorrow!')}else{S.daily=d;S.coins+=1000;save();toast('Daily login reward: +1,000 coins')}});
 
-/* MY TEAM: clip transition + clip sounds */
-function openTeam(){const t=$('team');t.classList.remove('go');show('team');void t.offsetWidth;sfxOpen();setTimeout(()=>t.classList.add('go'),20)}
-function closeTeam(){const t=$('team');t.classList.remove('go');show('home')}
+/* MY TEAM: entry clip, static frame, draggable cards */
+const TMG={"slots": [[539, 208, 760, 443], [879, 208, 1099, 444], [1223, 208, 1438, 444], [1579, 208, 1773, 444], [915, 496, 1129, 743], [1220, 491, 1435, 713], [1525, 500, 1740, 743], [759, 758, 977, 991], [1072, 763, 1277, 988], [1378, 765, 1587, 989], [1689, 765, 1894, 988]]};
+const MTK=1080/644,MTO=529;
+(function(){const box=$('mtbox'),cl=$('mtcards'),hot=$('mthot');
+ const P=(x,y,w,hh)=>'left:'+(x/2340*100)+'%;top:'+(y/1080*100)+'%;width:'+(w/2340*100)+'%;height:'+(hh/1080*100)+'%';
+ const sl=TMG.slots;let own=[0,1,2,3,4,5,6,7,8,9,10];
+ try{const o=JSON.parse(localStorage.getItem('fm18lin')||'null');if(o&&o.length===11&&[...o].sort((a,b)=>a-b).every((v,i)=>v===i))own=o}catch(e){}
+ const els=sl.map((s,i)=>{const e=document.createElement('img');e.className='mc';e.draggable=false;e.src='team_c'+own[i]+'.png';e.style.cssText=P(s[0],s[1],s[2]-s[0],s[3]-s[1]);e.dataset.i=i;cl.appendChild(e);return e});
+ const toBox=(ev)=>{const r=box.getBoundingClientRect();return[(ev.clientX-r.left)/r.width*2340,(ev.clientY-r.top)/r.height*1080]};
+ let drag=null;
+ cl.addEventListener('pointerdown',ev=>{const e=ev.target;if(!e.classList||!e.classList.contains('mc'))return;const i=+e.dataset.i,s=sl[i];
+  const g=document.createElement('img');g.className='mc ghost';g.src=e.src;g.draggable=false;g.style.cssText=P(s[0],s[1],s[2]-s[0],s[3]-s[1]);cl.appendChild(g);
+  const p=toBox(ev);drag={i,g,dx:p[0]-(s[0]+s[2])/2,dy:p[1]-(s[1]+s[3])/2,w:s[2]-s[0],h:s[3]-s[1]};
+  try{cl.setPointerCapture(ev.pointerId)}catch(_){}ev.preventDefault()});
+ cl.addEventListener('pointermove',ev=>{if(!drag)return;const p=toBox(ev);const cx=p[0]-drag.dx,cy=p[1]-drag.dy;
+  drag.g.style.left=((cx-drag.w/2)/2340*100)+'%';drag.g.style.top=((cy-drag.h/2)/1080*100)+'%';ev.preventDefault()});
+ const end=ev=>{if(!drag)return;const p=toBox(ev);let j=-1,best=1e9;
+  sl.forEach((s,k)=>{const cx=(s[0]+s[2])/2,cy=(s[1]+s[3])/2;const inside=p[0]>=s[0]&&p[0]<=s[2]&&p[1]>=s[1]&&p[1]<=s[3];const d=Math.hypot(p[0]-cx,p[1]-cy);if(inside&&d<best){best=d;j=k}});
+  const i=drag.i;drag.g.remove();drag=null;
+  if(j>=0&&j!==i){const t=own[i];own[i]=own[j];own[j]=t;els[i].src='team_c'+own[i]+'.png';els[j].src='team_c'+own[j]+'.png';try{localStorage.setItem('fm18lin',JSON.stringify(own))}catch(e){}}};
+ cl.addEventListener('pointerup',end);cl.addEventListener('pointercancel',end);
+ const R=(x0,y0,x1,y1,f)=>{const d=document.createElement('div');d.className='mh';d.style.cssText=P(x0*MTK+MTO,y0*MTK,(x1-x0)*MTK,(y1-y0)*MTK);d.onclick=f;hot.appendChild(d)};
+ R(0,0,70,100,()=>closeTeam());R(1000,0,1080,100,()=>closeTeam());
+ const soon=()=>toast('Coming soon');
+ R(360,86,720,126,soon);R(720,86,872,126,soon);R(882,355,1064,398,soon);R(882,408,1064,452,soon);R(882,463,1064,516,soon);R(882,524,1064,568,soon);
+})();
+let mtTO=null;
+function mtShowName(){$('mtname').textContent=S.name||''}
+function mtStatic(){clearTimeout(mtTO);const t=$('team'),v=$('mtvid');t.classList.remove('vid');try{v.pause()}catch(e){}}
+function openTeam(){const t=$('team'),v=$('mtvid');mtShowName();clearTimeout(mtTO);show('team');
+ let ok=false;try{v.currentTime=0;v.muted=!S.sound;v.volume=1;t.classList.add('vid');const p=v.play();ok=true;
+  if(p&&p.catch)p.catch(()=>mtStatic());
+  v.onended=mtStatic;mtTO=setTimeout(mtStatic,1500)}catch(e){}
+ if(!ok)mtStatic()}
+function closeTeam(){mtStatic();show('home')}
 T('h_my',openTeam);
-$('mtback').onclick=closeTeam;
-$('mtbar').onclick=closeTeam;
-document.querySelectorAll('#mtpanel .mtb').forEach(b=>b.onclick=()=>toast(b.textContent+': coming soon'));
-T('h_my',()=>showSquad());
 T('h_wc',()=>toast('2018 FIFA World Cup Russia: coming soon'));
 T('h_lg',()=>toast('Leagues: coming soon'));
 T('h_st',()=>toast('Store: coming soon'));
@@ -383,6 +375,6 @@ $('sName').onclick=()=>{$('set').classList.remove('on');$('nm').value='';$('cont
 $('sReset').onclick=()=>{localStorage.removeItem('fm18b');location.reload()};
 function showSquad(){$('rt').textContent='MY TEAM';$('rp').innerHTML='LINEUP 1 - OVR 76<br>GK  A. Silva 72<br>DF  M. Costa 74<br>MF  L. Ortega 77<br>FW  J. Rivera 79';$('rAgain').textContent='CLOSE';$('rAgain').onclick=()=>{$('res').classList.remove('on');$('rAgain').textContent='PLAY AGAIN';$('rAgain').onclick=again};$('rHome').style.display='none';$('res').classList.add('on')}
 /* boot */
-function boot(){startSplash()}
+function boot(){if(S.age&&S.name){initHome();starShow(false);show('home')}else startSplash()}
 boot();
 </script></body></html>
